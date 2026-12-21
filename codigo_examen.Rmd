@@ -1,0 +1,27 @@
+---
+title: "codigo_examen"
+author: "Amaia Bolaños García"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+library(jsonlite)
+library(tidyjson)
+```
+
+# Pregunta 2 - Importación de datos
+## 2.1 Pacientes
+```{r}
+Pac_Json <- read_file("INPUT/DATA/pacientes.json")
+
+Pac_Json %>%
+  gather_object() %>%
+  json_types() %>%
+  count(name, type)
+
+Pac_Json %>%
+  spread_all() %>%
+  glimpse()
+```
+
