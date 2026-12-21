@@ -31,25 +31,23 @@ Pacientes
 glimpse(Pacientes)
 nrow(Pacientes)
 
-Pac_Json %>%
-  gather_array() %>%
-  gather_object() %>%
-  json_types() %>%
-  filter(type == "object") %>%
-  count(name, type)
-
-Pac_Json %>%
-  gather_array() %>%
-  enter_object(ingreso) %>%
-  gather_object() %>%
-  json_types() %>%
-  count(name, type)
-
 ```
 Hay 40 pacientes, lo podemos observar en la consola, donde hay 40 rows. El atributo que contiene información anidada es el atributo 'ingreso' con las variables 'dias_estancia' y 'servicio'.
 
 ## 2.2 Analíticas
 ```{r}
-Ana_csv <- read
+Analiticas <- read_delim("INPUT/DATA/analiticas.csv",
+                         delim = ";", escape_double = FALSE, trim_ws = TRUE,
+                         na = c("", "NA", "ND", "-99"),
+                         col_types = cols(
+                            paciente_id = col_character(),
+                            visita = col_integer(),
+                            glucosa = col_double(),
+                            colesterol = col_double(),
+                            hemoglobina = col_double()
+                          ))
+str(Analiticas)
+summary(Analiticas)
+colSums(is.na(Analiticas))
 ```
 
