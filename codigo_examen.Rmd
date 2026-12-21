@@ -48,19 +48,37 @@ Analiticas <- read_delim("INPUT/DATA/analiticas.csv",
                           ))
 str(Analiticas)
 summary(Analiticas)
-colSums(is.na(Analiticas))
 ```
 Hay 5 valores NA en total, 3 en la variable 'glucosa' y 2 en la variable 'colesterol'.
 
-# Pregunta 3
+# Pregunta 3 - Unión de tablas
+# 3.1 
 ```{r}
-Union_left  <- Pacientes %>%
+Tabla_left <- Pacientes %>%
   left_join(Analiticas, by = c("id_paciente" = "paciente_id"))
-Union_inner <- Pacientes %>%
-  inner_join(Analiticas, by = c("id_paciente" = "paciente_id"))
-
-nrow(Union_left)
-nrow(Union_inner)
 ```
 
-#
+```{r}
+Tabla_inner <- Pacientes %>%
+  inner_join(Analiticas, by = c("id_paciente" = "paciente_id"))
+```
+
+```{r}
+nrow(Tabla_left)
+nrow(Tabla_inner)
+```
+Tabla_left: tiene 77 filas
+Tabla_union: tiene 74 columnas
+
+## 3.2 
+### a)
+Los resultados tienen diferente número de fila porque los joins son diferentes, en el caso del left_join, este toma todos los datos de la tabla 'Pacientes' y solo los datos de la tabla 'Analiticas' que aparecen en la de 'Pacientes'. En el caso del inner_join, toma los datos de ambas tablas que coinciden entre ellos. Esto significa que hay 3 pacientes que no tienen ninguna analitica asignada.
+Para ver cuáles son esos pacientes utilizamos el siguiente código:
+```{r}
+Pacientes %>%
+  filter(!id_paciente %in% Analiticas$paciente_id)
+  select(id_paciente)
+```
+
+### b)
+El número de filas es mayor que el número de pacientes porque hay individuos en 'Pacientes' con más de una analítica asignada.
