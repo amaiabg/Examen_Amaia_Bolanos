@@ -3,6 +3,7 @@ title: "codigo_examen"
 author: "Amaia Bolaños García"
 output: html_document
 ---
+https://github.com/amaiabg/Examen_Amaia_Bolanos.git
 
 ```{r}
 library(tidyverse)
