@@ -50,4 +50,17 @@ str(Analiticas)
 summary(Analiticas)
 colSums(is.na(Analiticas))
 ```
+Hay 5 valores NA en total, 3 en la variable 'glucosa' y 2 en la variable 'colesterol'.
 
+# Pregunta 3
+```{r}
+Union_left  <- Pacientes %>%
+  left_join(Analiticas, by = c("id_paciente" = "paciente_id"))
+Union_inner <- Pacientes %>%
+  inner_join(Analiticas, by = c("id_paciente" = "paciente_id"))
+
+nrow(Union_left)
+nrow(Union_inner)
+```
+
+#
