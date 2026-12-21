@@ -16,12 +16,40 @@ library(tidyjson)
 Pac_Json <- read_file("INPUT/DATA/pacientes.json")
 
 Pac_Json %>%
+  gather_array() %>%
+  gather_object() %>%
+  json_types() %>%
+  count(name, type) 
+
+Pacientes <- Pac_Json %>% # este es el tibble de todos los pacientes
+  gather_array() %>%
+  spread_all() %>%
+  as_tibble() %>%
+  select(-document.id, -array.index)
+
+Pacientes
+glimpse(Pacientes)
+nrow(Pacientes)
+
+Pac_Json %>%
+  gather_array() %>%
+  gather_object() %>%
+  json_types() %>%
+  filter(type == "object") %>%
+  count(name, type)
+
+Pac_Json %>%
+  gather_array() %>%
+  enter_object(ingreso) %>%
   gather_object() %>%
   json_types() %>%
   count(name, type)
 
-Pac_Json %>%
-  spread_all() %>%
-  glimpse()
+```
+Hay 40 pacientes, lo podemos observar en la consola, donde hay 40 rows. El atributo que contiene información anidada es el atributo 'ingreso' con las variables 'dias_estancia' y 'servicio'.
+
+## 2.2 Analíticas
+```{r}
+Ana_csv <- read
 ```
 
