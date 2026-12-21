@@ -99,15 +99,16 @@ Analiticas %>%
 
 # Pregunta 4 - Visualización
 ```{r}
-ggplot(data = mpg, aes(x = displ, y = hwy)) +
-  geom_point(aes(colour = factor(cyl), shape = drv))
-
-ggplot(data = mpg, aes(x = displ, y = hwy)) +
-  geom_point(aes(colour = factor(cyl))) +
-  facet_wrap(facets = vars(drv), nrow = 1)
-
-ggplot(data = mpg, aes(x = displ, y = hwy)) +
-  geom_point(aes(colour = factor(cyl))) +
-  facet_grid(class ~ drv, scales = "free", margins = TRUE)
+Tabla_inner %>%
+  pivot_longer(cols = c(colesterol, glucosa, hemoglobina),
+               names_to = "analitica", values_to = "valor") %>%
+  ggplot(data = ., aes(x = sexo, y = valor)) +
+  geom_boxplot(aes(fill = ingreso.servicio)) +
+  facet_wrap(facets = vars(analitica), nrow = 1, scales = "free_y") +
+  scale_fill_grey() +
+  labs(x = "Sexo",
+       y = "Valor de la analítica",
+       fill = "Servicio de ingreso") +
+  theme_classic()
 ```
 
