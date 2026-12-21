@@ -73,12 +73,41 @@ Tabla_union: tiene 74 columnas
 ## 3.2 
 ### a)
 Los resultados tienen diferente número de fila porque los joins son diferentes, en el caso del left_join, este toma todos los datos de la tabla 'Pacientes' y solo los datos de la tabla 'Analiticas' que aparecen en la de 'Pacientes'. En el caso del inner_join, toma los datos de ambas tablas que coinciden entre ellos. Esto significa que hay 3 pacientes que no tienen ninguna analitica asignada.
-Para ver cuáles son esos pacientes utilizamos el siguiente código:
 ```{r}
 Pacientes %>%
   filter(!id_paciente %in% Analiticas$paciente_id)
-  select(id_paciente)
 ```
+Los pacientes que no tienen una analítica asignada son el 38, 39 y 40.
 
 ### b)
 El número de filas es mayor que el número de pacientes porque hay individuos en 'Pacientes' con más de una analítica asignada.
+
+```{r}
+Analiticas %>%
+  count(paciente_id) %>%
+  count(n)
+```
+
+## c)
+Hay pacientes de 'Analiticas' que no salen en ninguna tabla porque no tienen el 'paciente_id' asignado con la tabla 'Pacientes'. Como el left_join toma todos los individuos de la tabla 'Paciente' y sus analíticas asignadas aquí no salen, y como el inner_join toma los datos que están unidos mediante el identificador del paciente, en este caso tampoco.
+
+```{r}
+Analiticas %>%
+  filter(!id_paciente %in% Analiticas$paciente_id) %>%
+  distinct(paciente_id)
+```
+
+# Pregunta 4 - Visualización
+```{r}
+ggplot(data = mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(colour = factor(cyl), shape = drv))
+
+ggplot(data = mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(colour = factor(cyl))) +
+  facet_wrap(facets = vars(drv), nrow = 1)
+
+ggplot(data = mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(colour = factor(cyl))) +
+  facet_grid(class ~ drv, scales = "free", margins = TRUE)
+```
+
